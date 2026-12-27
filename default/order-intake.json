@@ -1,0 +1,11 @@
+{
+  "flow" : {
+    "createdTimestamp" : 1798410700637,
+    "description" : "Test flow of nifi-sast for both formats",
+    "identifier" : "order-intake",
+    "lastModifiedTimestamp" : 1798410700637,
+    "name" : "order-intake",
+    "versionCount" : 0
+  },
+  "latest" : false
+}
