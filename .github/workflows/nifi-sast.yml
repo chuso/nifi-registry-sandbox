@@ -14,12 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.4.2
 
       - name: Analyse the flows
         run: >
-          uvx --from git+https://github.com/chuso/nifi-sast
-          nifi-sast --format sarif --output nifi-sast.sarif flows/
+          docker run --rm -v "$PWD:/src:ro" ghcr.io/chuso/nifi-sast:0.1.0
+          --format sarif flows/ > nifi-sast.sarif
 
       - name: Publish the findings
         if: always()
