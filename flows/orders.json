@@ -639,7 +639,7 @@
       "properties" : {
         "Set Auto Commit" : "true",
         "Max Wait Time" : "0 seconds",
-        "SQL Query" : "SELECT * FROM orders",
+        "SQL Query" : "SELECT * FROM orders WHERE customer = '${customer}'",
         "Database Connection Pooling Service" : "30ef09e7-3dc6-3755-968f-53d2f0f4e81f",
         "Default Decimal Scale" : "0",
         "Fetch Size" : "0",
@@ -778,6 +778,6 @@
   "parameterProviders" : { },
   "snapshotMetadata" : {
     "flowIdentifier" : "orders",
-    "timestamp" : 1798640083952
+    "timestamp" : 1798640094041
   }
 }
