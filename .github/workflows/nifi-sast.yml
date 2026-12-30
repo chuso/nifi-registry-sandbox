@@ -1,4 +1,4 @@
-name: Seguridad de los flujos
+name: Flow security
 
 on:
   push:
@@ -16,12 +16,12 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
 
-      - name: Analizar los flujos
+      - name: Analyse the flows
         run: >
           uvx --from git+https://github.com/chuso/nifi-sast
-          nifi-sast --format sarif --output nifi-sast.sarif flujos/
+          nifi-sast --format sarif --output nifi-sast.sarif flows/
 
-      - name: Publicar los avisos
+      - name: Publish the findings
         if: always()
         uses: github/codeql-action/upload-sarif@v4
         with:
