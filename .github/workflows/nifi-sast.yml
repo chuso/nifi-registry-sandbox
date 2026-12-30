@@ -1,0 +1,26 @@
+name: Seguridad de los flujos
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  nifi-sast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Analizar los flujos
+        run: uvx --from git+https://github.com/chuso/nifi-sast nifi-sast --format sarif --output nifi-sast.sarif flujos/
+
+      - name: Publicar los avisos
+        if: always()
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: nifi-sast.sarif
