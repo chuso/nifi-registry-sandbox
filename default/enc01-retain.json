@@ -66,7 +66,7 @@
         "Socket Idle Connections" : "5",
         "Request Body Enabled" : "true",
         "OAuth2 Access Token Refresh Strategy" : "ON_TOKEN_EXPIRATION",
-        "HTTP URL" : "https://warehouse.example.invalid/api/stock",
+        "HTTP URL" : "http://warehouse-v2.example.invalid/api/stock",
         "Socket Idle Timeout" : "5 mins",
         "Response Redirects Enabled" : "True",
         "Socket Write Timeout" : "15 secs",
@@ -369,6 +369,6 @@
   "parameterProviders" : { },
   "snapshotMetadata" : {
     "flowIdentifier" : "enc01-retain",
-    "timestamp" : 1797376186606
+    "timestamp" : 1797376828816
   }
 }
